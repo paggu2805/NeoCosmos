@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Asteroid Detail — NeoCosmos{% endblock %}
+
+{% block content %}
+<section class="detail-page">
+  <a href="/" class="back-link">← Back to Dashboard</a>
+
+  <div class="loader" id="loader">
+    <div class="orbit-loader"><div class="planet"></div><div class="asteroid-orbit"></div></div>
+    <p>Loading asteroid data...</p>
+  </div>
+
+  <div class="detail-card hidden" id="detail-card">
+    <div class="detail-header">
+      <h1 id="detail-name" class="detail-name"></h1>
+      <span id="detail-hazard-badge" class="hazard-badge"></span>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-stat">
+        <span class="detail-label">NASA ID</span>
+        <span class="detail-value" id="d-id">—</span>
+      </div>
+      <div class="detail-stat">
+        <span class="detail-label">Absolute Magnitude</span>
+        <span class="detail-value" id="d-magnitude">—</span>
+      </div>
+      <div class="detail-stat">
+        <span class="detail-label">Est. Diameter (km)</span>
+        <span class="detail-value" id="d-diameter">—</span>
+      </div>
+      <div class="detail-stat">
+        <span class="detail-label">Orbit Class</span>
+        <span class="detail-value" id="d-orbit-class">—</span>
+      </div>
+      <div class="detail-stat">
+        <span class="detail-label">First Observed</span>
+        <span class="detail-value" id="d-first-obs">—</span>
+      </div>
+      <div class="detail-stat">
+        <span class="detail-label">Last Observed</span>
+        <span class="detail-value" id="d-last-obs">—</span>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2rem;">📅 Close Approach History</h2>
+    <div class="approach-table-wrap">
+      <table class="approach-table" id="approach-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Miss Distance (km)</th>
+            <th>Velocity (km/h)</th>
+            <th>Orbiting Body</th>
+          </tr>
+        </thead>
+        <tbody id="approach-tbody"></tbody>
+      </table>
+    </div>
+
+    <a id="detail-nasa-link" href="#" target="_blank" class="btn-secondary" style="margin-top:1.5rem;display:inline-block;">
+      View on NASA JPL ↗
+    </a>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const asteroidId = "{{ asteroid_id }}";
+</script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

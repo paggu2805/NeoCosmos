@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}NeoCosmos — NEO Tracking Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION (APOD Background) -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="apod-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">NEO<span class="accent">COSMOS</span></h1>
+    <p class="hero-subtitle">Real-Time Near-Earth Object Tracker</p>
+    <p class="hero-apod-caption" id="apod-caption">Loading today's space image...</p>
+    <a href="#dashboard" class="btn-primary">View Dashboard ↓</a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats-bar" id="stats-section">
+  <div class="stat-card">
+    <div class="stat-value" id="stat-total">—</div>
+    <div class="stat-label">Total Known NEOs</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value" id="stat-hazardous">—</div>
+    <div class="stat-label">Potentially Hazardous</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value" id="stat-week">—</div>
+    <div class="stat-label">Approaching This Week</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value" id="stat-closest">—</div>
+    <div class="stat-label">Closest Miss (km)</div>
+  </div>
+</section>
+
+<!-- MAIN DASHBOARD -->
+<section class="dashboard" id="dashboard">
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="controls-left">
+      <h2 class="section-title">🪨 Approaching Asteroids</h2>
+      <p class="section-sub">Near-Earth Objects for the next 7 days</p>
+    </div>
+    <div class="controls-right">
+      <label class="filter-label">
+        <input type="checkbox" id="filter-hazardous" />
+        Show Hazardous Only ☠️
+      </label>
+      <input type="date" id="date-picker" class="date-input" title="Pick a start date"/>
+      <button class="btn-refresh" id="btn-refresh">🔄 Refresh</button>
+    </div>
+  </div>
+
+  <!-- LOADING SPINNER -->
+  <div class="loader" id="loader">
+    <div class="orbit-loader">
+      <div class="planet"></div>
+      <div class="asteroid-orbit"></div>
+    </div>
+    <p>Scanning near-Earth space...</p>
+  </div>
+
+  <!-- ASTEROID GRID -->
+  <div class="asteroid-grid" id="asteroid-grid"></div>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state hidden" id="empty-state">
+    <p>🔭 No asteroids found for this date range.</p>
+  </div>
+
+</section>
+
+<!-- APOD SECTION -->
+<section class="apod-section" id="apod-section">
+  <h2 class="section-title">🌌 Astronomy Picture of the Day</h2>
+  <div class="apod-card" id="apod-card">
+    <div class="apod-image-wrap">
+      <img id="apod-img" src="" alt="APOD" class="apod-img"/>
+    </div>
+    <div class="apod-info">
+      <h3 id="apod-title" class="apod-title"></h3>
+      <p class="apod-date" id="apod-date"></p>
+      <p class="apod-explanation" id="apod-explanation"></p>
+      <a id="apod-link" href="#" target="_blank" class="btn-secondary">View Full Image ↗</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}NeoCosmos{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="logo-icon">☄️</span>
+      <span class="logo-text">Neo<span class="accent">Cosmos</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">Dashboard</a>
+      <a href="#stats-section" class="nav-link">Stats</a>
+      <a href="#apod-section" class="nav-link">APOD</a>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span class="status-text">NASA LIVE</span>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>⭐ NeoCosmos &nbsp;|&nbsp; Powered by <a href="https://api.nasa.gov" target="_blank">NASA Open APIs</a> &nbsp;|&nbsp; Data: NeoWs + APOD &nbsp;|&nbsp; Built with Flask</p>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>
